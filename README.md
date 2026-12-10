@@ -24,3 +24,13 @@ Back up signing keys. Use the same Android application ID and signing certificat
 Before tagging, ensure the pinned sources include the latest launcher changes and all required build inputs. Pick a new stable version higher than the installed builds. Update the two source refs when changing sources. Push its vMAJOR.MINOR.PATCH tag to this repository; the workflow derives launcher versions from it.
 
 Before distributing the first updater-enabled build, run an upgrade rehearsal on Windows and an Android device. Check the two optional prompts, the third-opening download, installer permissions, game and hosting activity, and retained player data.
+
+## Verifying Windows downloads
+
+Use a trusted copy of verify.mjs from this repository. Download Miston-Windows-x64.exe, Miston-Windows-x64.exe.sig, windows.record and windows.record.sig from the same release. In their folder run the following command with the expected release version.
+
+    node verify.mjs Miston-Windows-x64.exe 2.9.1 windows.record
+
+The verifier checks both signatures with the pinned Miston public key and compares the signed version and SHA-256 digest against the actual installer. Stop if any check fails. This is separate from Windows Authenticode. SHA256SUMS.txt covers the downloadable release files and can be checked with sha256sum --check SHA256SUMS.txt. A checksum by itself cannot prove who published a file.
+
+Android uses the APK signing certificate pinned in the release environment. The release job checks it with apksigner. Keep the same signing certificate for future updates. Never upload private keys to this repository.
